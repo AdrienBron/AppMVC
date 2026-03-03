@@ -1,0 +1,25 @@
+@model List<DemoMVC.Models.ViewModels.DepartmentStatisticsViewModel>
+
+<h2>Statistiques des départements</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Département</th>
+            <th>Localisation</th>
+            <th>Nombre de médecins</th>
+            <th>Nombre de consultations</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var department in Model)
+    {
+        <tr>
+            <td>@department.DepartmentName</td>
+            <td>@department.Location</td>
+            <td>@department.DoctorsCount</td>
+            <td>@department.ConsultationsCount</td>
+        </tr>
+    }
+    </tbody>
+</table>

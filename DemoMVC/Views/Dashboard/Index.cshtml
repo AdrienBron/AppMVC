@@ -1,0 +1,134 @@
+@model DemoMVC.Models.ViewModels.DashboardHomeViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1 class="mb-4">Dashboard hôpital</h1>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Patients</h5>
+                <p class="display-6">@Model.PatientsCount</p>
+                <a asp-controller="Dashboard" asp-action="Patients" class="btn btn-outline-primary">Voir la liste</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Médecins</h5>
+                <p class="display-6">@Model.DoctorsCount</p>
+                <a asp-controller="Dashboard" asp-action="Doctors" class="btn btn-outline-primary">Voir la liste</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Départements</h5>
+                <p class="display-6">@Model.DepartmentsCount</p>
+                <a asp-controller="Dashboard" asp-action="Departments" class="btn btn-outline-primary">Voir les stats</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Consultations à venir</h5>
+                <p class="display-6">@Model.UpcomingConsultationsCount</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                Derniers patients
+            </div>
+            <div class="card-body">
+                @if (Model.RecentPatients.Any())
+                {
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Dossier</th>
+                                <th>Nom</th>
+                                <th>Email</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var patient in Model.RecentPatients)
+                        {
+                            <tr>
+                                <td>@patient.MedicalRecordNumber</td>
+                                <td>@patient.FullName</td>
+                                <td>@patient.Email</td>
+                                <td>
+                                    <a asp-controller="Dashboard" asp-action="Patient" asp-route-id="@patient.Id" class="btn btn-sm btn-outline-primary">
+                                        Fiche
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <p>Aucun patient.</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                Médecins
+            </div>
+            <div class="card-body">
+                @if (Model.Doctors.Any())
+                {
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Spécialité</th>
+                                <th>Département</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var doctor in Model.Doctors)
+                        {
+                            <tr>
+                                <td>@doctor.FullName</td>
+                                <td>@doctor.Specialty</td>
+                                <td>@doctor.DepartmentName</td>
+                                <td>
+                                    <a asp-controller="Dashboard" asp-action="Doctor" asp-route-id="@doctor.Id" class="btn btn-sm btn-outline-primary">
+                                        Planning
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <p>Aucun médecin.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
